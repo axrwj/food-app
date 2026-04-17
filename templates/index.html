@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Четкие булочки</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+ <header>
+    <div class="container">
+        <a href="/" class="logo">FOOD</a>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            {% if session.user_id %}
+                <span style="font-weight: 600;">{{ session.username }}</span>
+                <a href="/logout" style="color: #737373; text-decoration: none; font-size: 14px;">Выйти</a>
+                <a href="/cart" class="cart-link">Корзина ({{ cart_count }})</a>
+            {% else %}
+                <a href="/login" style="color: #000; font-weight: 600; text-decoration: none; font-size: 14px;">Войти</a>
+                <a href="/cart" class="cart-link">Корзина ({{ cart_count }})</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Вкусно | Быстро.</h1>
+            <p>Доставка за 30 минут</p>
+        </div>
+
+        {% for cat in menu %}
+        <div class="menu-section">
+            <h3 class="category">{{ cat.category }}</h3>
+            <div class="grid">
+                {% for item in cat.dishes %}
+                <div class="card">
+                    <div class="card-top">
+                        <span class="card-name">{{ item.emoji }} {{ item.name }}</span>
+                        <span class="card-price">{{ item.price }} ₽</span>
+                    </div>
+                    <p class="card-desc">{{ item.desc }}</p>
+                    <form action="/add/{{ item.id }}" method="post">
+                        <button type="submit" class="add-btn {% if item.id in cart_items %}active{% endif %}">
+                            {% if item.id in cart_items %}В корзине{% else %}Добавить{% endif %}
+                        </button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

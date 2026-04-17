@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Спасибо!</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container" style="text-align: center; padding-top: 100px;">
+        <h1 style="font-size: 48px; margin-bottom: 20px;">✓</h1>
+        <h2>Заказ оформлен!</h2>
+        <p style="color: gray; margin-top: 10px;">Номер вашего заказа: <strong>{{ order_num }}</strong></p>
+        <p style="color: gray; margin-bottom: 40px;">Мы уже начали готовить.</p>
+        <a href="/" style="background: black; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold;">На главную</a>
+    </div>
+</body>
+</html>

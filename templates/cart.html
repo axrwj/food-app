@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="/" class="logo">FOOD</a>
+            <a href="/cart" class="cart-link">Корзина ({{ cart_count }})</a>
+        </div>
+    </header>
+
+    <div class="container" style="max-width: 600px;">
+        <h1 style="margin-bottom: 20px;">Ваш заказ</h1>
+
+        {% if not cart %}
+            <p style="color: gray;">Корзина пуста.</p>
+            <a href="/" style="color: black; font-weight: bold;">Вернуться к меню</a>
+        {% else %}
+            {% for item in cart %}
+            <div class="cart-row">
+                <div>
+                    <strong>{{ item.name }}</strong><br>
+                    <small style="color: gray;">{{ item.price }} ₽ x {{ item.qty }}</small>
+                </div>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="qty-controls">
+                        <form action="/update_cart" method="post" style="margin:0;">
+                            <input type="hidden" name="item_id" value="{{ item.id }}">
+                            <input type="hidden" name="action" value="remove">
+                            <button type="submit" class="qty-btn">−</button>
+                        </form>
+                        <span>{{ item.qty }}</span>
+                        <form action="/update_cart" method="post" style="margin:0;">
+                            <input type="hidden" name="item_id" value="{{ item.id }}">
+                            <input type="hidden" name="action" value="add">
+                            <button type="submit" class="qty-btn">+</button>
+                        </form>
+                    </div>
+                    <strong>{{ item.total }} ₽</strong>
+                </div>
+            </div>
+            {% endfor %}
+
+            <div style="margin-top: 20px; font-size: 18px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span style="color: gray;">Товары</span>
+                    <span>{{ subtotal }} ₽</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                    <span style="color: gray;">Доставка</span>
+                    <span>{{ delivery }} ₽</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 24px; border-top: 1px solid black; padding-top: 10px;">
+                    <span>Итого</span>
+                    <span>{{ total }} ₽</span>
+                </div>
+            </div>
+
+            <form action="/checkout" method="post" class="checkout-form">
+                <h3 style="margin-bottom: 15px;">Оформление</h3>
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" name="name" required placeholder="Ваше имя">
+                </div>
+                <div class="form-group">
+                    <label>Адрес</label>
+                    <input type="text" name="address" required placeholder="Улица, дом">
+                </div>
+                <button type="submit" class="submit-btn">Оформить на {{ total }} ₽</button>
+            </form>
+        {% endif %}
+    </div>
+
+</body>
+</html>
